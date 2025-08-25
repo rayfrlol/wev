@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Zyphor</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at top, #000000, #1a1a1a, #000000);
+        font-family: 'Press Start 2P', cursive;
+        overflow: hidden;
+        color: #fff;
+        position: relative;
+    }
+
+    /* Floating particles animation */
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: #ff4d4d;
+        border-radius: 50%;
+        animation: float 6s infinite;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0) translateX(0); opacity: 0.5; }
+        50% { transform: translateY(-300px) translateX(50px); opacity: 1; }
+        100% { transform: translateY(0) translateX(0); opacity: 0.5; }
+    }
+
+    /* Loading overlay */
+    #loading {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.95);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 1000;
+    }
+
+    .loading-bar {
+        width: 300px;
+        height: 10px;
+        border: 2px solid #ff4d4d;
+        border-radius: 5px;
+        overflow: hidden;
+        margin-top: 20px;
+    }
+
+    .progress {
+        width: 0%;
+        height: 100%;
+        background-color: #ff4d4d;
+        animation: load 2s forwards;
+    }
+
+    @keyframes load {
+        to { width: 100%; }
+    }
+
+    #loading span {
+        font-size: 12px;
+        margin-bottom: 10px;
+        color: #ff4d4d;
+    }
+
+    /* Login container */
+    .container {
+        position: relative;
+        padding: 60px 40px;
+        border: 2px solid #ff4d4d;
+        box-shadow: 0 0 40px #ff4d4d;
+        background-color: rgba(0, 0, 0, 0.85);
+        text-align: center;
+        z-index: 1;
+        border-radius: 10px;
+        animation: fadeIn 1s ease-in-out;
+        display: none; /* hidden until loading ends */
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.8); }
+        to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 30px;
+        color: #ff4d4d;
+        text-shadow: 0 0 10px #ff4d4d;
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 5px #ff4d4d; }
+        to { text-shadow: 0 0 20px #ff1a1a; }
+    }
+
+    button {
+        font-family: 'Press Start 2P', cursive;
+        background: transparent;
+        color: #ff4d4d;
+        border: 2px solid #ff4d4d;
+        padding: 15px 30px;
+        cursor: pointer;
+        text-transform: uppercase;
+        font-size: 10px;
+        transition: 0.3s;
+        box-shadow: 0 0 10px #ff4d4d;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background-color: #ff4d4d;
+        color: #000;
+        box-shadow: 0 0 30px #ff1a1a, 0 0 60px #ff4d4d;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+
+<!-- Particle background -->
+<div class="particle" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+<div class="particle" style="top: 80%; left: 70%; animation-delay: 2s;"></div>
+<div class="particle" style="top: 50%; left: 50%; animation-delay: 1s;"></div>
+<div class="particle" style="top: 30%; left: 80%; animation-delay: 3s;"></div>
+<div class="particle" style="top: 90%; left: 10%; animation-delay: 4s;"></div>
+
+<!-- Loading overlay -->
+<div id="loading">
+    <span>LOADING...</span>
+    <div class="loading-bar">
+        <div class="progress"></div>
+    </div>
+</div>
+
+<!-- Login container -->
+<div class="container" id="loginContainer">
+    <h1>ZYPHOR LOGIN</h1>
+    <p>Login with Discord to access the main page</p>
+    <button onclick="login()">Login with Discord</button>
+</div>
+
+<script>
+    // Show login after loading animation
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("loginContainer").style.display = "block";
+        }, 2000); // 2 seconds loading
+    });
+
+    function login() {
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "zyphor.html";
+    }
+
+    // Auto redirect if logged in
+    if (localStorage.getItem("loggedIn") === "true") {
+        window.location.href = "zyphor.html";
+    }
+</script>
+
+</body>
+</html>
